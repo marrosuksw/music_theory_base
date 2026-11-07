@@ -8,7 +8,6 @@ import pl.marros.music_learner.notes.MusicNotes;
 import java.util.*;
 
 //think of a better way - using a Getter on a map here feels against the reason I've made this class
-// TODO: possibly obsolete
 public class Scale {
 
     //Map of max 7 elems - MusicNote objects
@@ -31,13 +30,14 @@ public class Scale {
     public Map<MusicIntervals, MusicNotes> getScaleView(){
         return Collections.unmodifiableMap(this.map);
     }
-    //TODO: FOR TESTING PURPOSES ONLY
-    public void printOut(){
-        for(var interval : map.keySet()){
-            System.out.println(map.get(interval) + ",");
-        }
-    }
     public int size(){
         return map.size();
+    }
+
+    public boolean containsAll(List<MusicNotes> musicNotes){
+        for(MusicNotes note : musicNotes){
+            if(!this.map.containsValue(note)) return false;
+        }
+        return true;
     }
 }
