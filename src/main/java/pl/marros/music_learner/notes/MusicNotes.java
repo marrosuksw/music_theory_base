@@ -39,13 +39,13 @@ public enum MusicNotes {
 //        return this.altName != null && !this.altName.equals("No-alt");
 //    }
 //    // Cache it later for more optimized search
-//    public static MusicNotes findByName(String name){
-//        return EnumSet.allOf(MusicNotes.class)
-//                 .stream()
-//                 .filter(musicNotes -> musicNotes.containsName(name))
-//                 .findFirst()
-//                 .orElseThrow();
-//    }
+    public static MusicNotes findByName(String name){
+        return EnumSet.allOf(MusicNotes.class)
+                 .stream()
+                 .filter(musicNotes -> musicNotes.containsName(name))
+                 .findFirst()
+                 .orElseThrow();
+    }
     public static MusicNotes findByOrder(double order){
         return EnumSet.allOf(MusicNotes.class)
                 .stream()
