@@ -1,12 +1,11 @@
 package pl.marros.music_learner.scaleengine;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import pl.marros.music_learner.intervals.MusicIntervalsEngine;
 import pl.marros.music_learner.notes.MusicNotes;
-import pl.marros.music_learner.scale.Scale;
 import pl.marros.music_learner.scale.ScaleEngine;
 import pl.marros.music_learner.scale.mode.Modes;
 import java.util.List;
@@ -20,7 +19,8 @@ public class ScaleEngineTest {
 
     @BeforeEach
     void setUp(){
-        this.scaleEngine = new ScaleEngine();
+        MusicIntervalsEngine musicIntervalsEngine = new MusicIntervalsEngine();
+        this.scaleEngine = new ScaleEngine(musicIntervalsEngine);
     }
     @MethodSource
     static Stream<Arguments> generateModeTestData(){

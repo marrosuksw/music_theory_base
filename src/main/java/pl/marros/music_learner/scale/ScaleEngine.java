@@ -1,14 +1,12 @@
 package pl.marros.music_learner.scale;
 
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import pl.marros.music_learner.intervals.MusicIntervals;
 import pl.marros.music_learner.intervals.MusicIntervalsEngine;
 import pl.marros.music_learner.notes.MusicNotes;
 import pl.marros.music_learner.scale.mode.Modes;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 
@@ -18,10 +16,10 @@ import java.util.NoSuchElementException;
 public class ScaleEngine {
     //Responsible for methods that create scales of different modes
     //TODO: must implement caching of looked up scales, set a fair timer etc.
-    private MusicIntervalsEngine musicIntervalsEngine;
+    private final MusicIntervalsEngine musicIntervalsEngine;
 
-    public ScaleEngine(){
-        this.musicIntervalsEngine = new MusicIntervalsEngine();
+    public ScaleEngine(MusicIntervalsEngine musicIntervalsEngine){
+        this.musicIntervalsEngine = musicIntervalsEngine;
     }
     public Scale buildScale(MusicNotes root, Modes mode){
         try {
@@ -70,9 +68,5 @@ public class ScaleEngine {
             throw new IllegalArgumentException("ScaleEngine::createScale() failure: root note doesn't exist.", e);
         }
     }
-    //TODO: Try to rethink what approach is best for scale queries
-    // -> Fix the scale naming issue - it would look much better if (as it is IRL) there can only be one
-    //   Note of a symbol per scale, i.e. there cannot be a A & Ab note in one scale, rather A & G#, etc.
-    // FIX IDEA - pass both alt name and name (where alt name is present) and display both in the circle of fifths
-    //
+    //Naming issue fix - the FRONTEND will display both sharps and flats, it's not important for backend/communication operations
 }
