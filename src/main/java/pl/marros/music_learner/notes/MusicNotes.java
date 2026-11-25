@@ -2,7 +2,9 @@ package pl.marros.music_learner.notes;
 
 import lombok.Getter;
 
+import java.util.ArrayList;
 import java.util.EnumSet;
+import java.util.List;
 
 // In-memory collection of notes
 @Getter
@@ -52,5 +54,13 @@ public enum MusicNotes {
                 .filter(musicNotes -> musicNotes.getOrder() == order)
                 .findFirst()
                 .orElseThrow();
+    }
+    public static List<MusicNotes> findAllByName(List<String> nameList){
+        if(nameList == null) throw new IllegalArgumentException("Note list is empty!");
+        List<MusicNotes> notesList = new ArrayList<>();
+        for(var name : nameList){
+            notesList.add(findByName(name));
+        }
+        return notesList;
     }
 }
