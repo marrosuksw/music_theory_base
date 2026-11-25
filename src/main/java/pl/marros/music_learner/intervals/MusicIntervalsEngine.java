@@ -1,6 +1,7 @@
 package pl.marros.music_learner.intervals;
 
 import lombok.NoArgsConstructor;
+import org.springframework.stereotype.Component;
 import pl.marros.music_learner.notes.MusicNotes;
 /*
 * Responsible for:
@@ -8,6 +9,7 @@ import pl.marros.music_learner.notes.MusicNotes;
 *   - shiftSemitones base method
 *
 * */
+@Component
 @NoArgsConstructor
 public class MusicIntervalsEngine {
 
