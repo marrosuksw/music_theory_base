@@ -17,7 +17,7 @@ public record ScaleDTO(
         if(scaleList == null) throw new IllegalArgumentException("Scale List is empty!");
         List<ScaleDTO> scaleDtoList = new ArrayList<>();
         for(var scales : scaleList) {
-            scaleDtoList.add(new ScaleDTO(scales.getMode(), scales.getName(), scales.getScaleView()));
+            scaleDtoList.add(new ScaleDTO(scales.getName(), scales.getMode(), scales.getScaleView()));
         }
         return scaleDtoList;
     }
