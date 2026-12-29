@@ -15,7 +15,6 @@ import java.util.NoSuchElementException;
 @Component
 public class ScaleEngine {
     //Responsible for methods that create scales of different modes
-    //TODO: must implement caching of looked up scales, set a fair timer etc.
     private final MusicIntervalsEngine musicIntervalsEngine;
 
     public ScaleEngine(MusicIntervalsEngine musicIntervalsEngine){
@@ -68,5 +67,4 @@ public class ScaleEngine {
             throw new IllegalArgumentException("ScaleEngine::createScale() failure: root note doesn't exist.", e);
         }
     }
-    //Naming issue fix - the FRONTEND will display both sharps and flats, it's not important for backend/communication operations
 }
